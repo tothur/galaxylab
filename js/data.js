@@ -3,9 +3,13 @@ export const AU = 4.84813681e-6, LY = 3.26156, KMS = 1.0227121e-6 /* pc per year
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t;
 export const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 
+// Every address carries the file's fingerprint (files.js, written by pipeline/release.py), so a copy kept for offline use is never out of date
+import V from './files.js';
+const at = u => V[u] ? `${u}?v=${V[u]}` : u;
+
 // Binary files travel as grey PNGs (filter 0). Reading them here, not through a canvas, keeps every byte exact.
 export async function bytes(url) {
-  const r = await fetch(url); if (!r.ok) throw Error(url + ' ' + r.status);
+  const r = await fetch(at(url)); if (!r.ok) throw Error(url + ' ' + r.status);
   const b = new Uint8Array(await r.arrayBuffer()), v = new DataView(b.buffer); let p = 8, w = 0; const parts = [];
   while (p < b.length) {
     const n = v.getUint32(p), t = String.fromCharCode(...b.subarray(p + 4, p + 8));
@@ -17,7 +21,7 @@ export async function bytes(url) {
   for (let y = 0; y < h; y++) o.set(raw.subarray(y * (w + 1) + 1, (y + 1) * (w + 1)), y * w);
   return o.subarray(4, 4 + new DataView(o.buffer).getUint32(0, true));
 }
-export const json = async u => { const r = await fetch(u); if (!r.ok) throw Error(u + ' ' + r.status); return r.json(); };
+export const json = async u => { const r = await fetch(at(u)); if (!r.ok) throw Error(u + ' ' + r.status); return r.json(); };
 function unshuffle(b, off, n, size) { const o = new Uint8Array(n * size); for (let k = 0; k < size; k++) { const s = off + k * n; for (let i = 0; i < n; i++) o[i * size + k] = b[s + i]; } return o; }
 
 export class Stars {

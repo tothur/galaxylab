@@ -8,6 +8,9 @@ rebuilt from Cepheids and Miras, known exoplanets and Gaia's planet candidates, 
 Turn by dragging, zoom by pinching or scrolling, fly with the two sticks (or W A S D, E Q and the arrow keys).
 Works on phones, tablets and computers with WebGL2. Distances in parsecs or light-years.
 
+It is also a web app: on an iPhone or iPad open it in Safari and choose Add to Home Screen. After that it opens full screen,
+carries on where you left it, and works without a connection with everything already loaded.
+
 The fine clouds and dust threads in the "Picture" look are illustration; the page says what is measured and what is not.
 More in [CONCEPT.md](CONCEPT.md).
 
