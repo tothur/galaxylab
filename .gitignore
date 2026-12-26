@@ -1,0 +1,5 @@
+.DS_Store
+.venv/
+raw/
+pipeline/
+__pycache__/

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GalaxyLab</title>
+<meta name="claude:search" content="An interactive 3D map of the Milky Way built from Gaia DR4, with the galaxy's shape, warp, bar and spiral arms reconstructed from Cepheids and Mira variables. Zoom without a break from planet orbits to the whole galaxy, click stars for measurements and errors, filter with a Hertzsprung-Russell diagram, browse confirmed exoplanets and Gaia candidates, watch stars circle the black hole Sagittarius A* and see it bend light, and stand at any star to see its sky. A dark star atlas and space simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="gl"></canvas><canvas id="ov" tabindex="0" aria-label="Map of the galaxy. Drag to turn, right-drag or two fingers to slide, scroll or pinch to zoom, tap a star to bring it to the middle."></canvas>
+<div id="load"><h1>GalaxyLab</h1><p id="loadt">Fetching the stars</p><i><b id="loadb"></b></i></div>
+<header id="top"><div id="find"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><input id="q" type="search" placeholder="Search stars, planets, clusters" autocomplete="off" spellcheck="false" aria-label="Search the map"></div><div id="nav"><button id="go" title="Places" aria-label="Places to go"><svg viewBox="0 0 20 20"><path d="M10 17.500s5.500-5 5.500-9.200a5.500 5.500 0 10-11 0c0 4.200 5.500 9.200 5.500 9.200z"/><circle cx="10" cy="8.200" r="1.900"/></svg></button><button id="back" title="Back (Alt+←)" aria-label="Back" disabled><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><button id="fwd" title="Forward (Alt+→)" aria-label="Forward" disabled><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button></div><ul id="hits" hidden></ul></header>
+<aside id="card" hidden></aside>
+<section id="panel" hidden></section>
+<nav id="dock"></nav>
+<div id="ladder" role="slider" tabindex="0" aria-label="Zoom, from planet orbits to the whole galaxy" aria-valuemin="-8" aria-valuemax="5"></div>
+<div id="loc"><button id="where" title="Switch between light-years and parsecs (U)"></button><div id="lens"><canvas id="lc" width="264" height="264" title="The galaxy from above. Click to go there."></canvas></div></div>
+<div id="lift" role="group" aria-label="Fly up and down, and turn. Push the left stick, or use the keys E and Q and the arrows." title="Up and down (E Q), turn (← →)"><svg viewBox="0 0 92 92"><path d="M40 12l6-5 6 5M40 80l6 5 6-5M12 37l-5 5 5 5M7 42h5a5 5 0 015 5v6M80 37l5 5-5 5M85 42h-5a5 5 0 00-5 5v6"/><g class="keys"><text x="46" y="17">E</text><text x="46" y="84">Q</text><text x="13" y="50.500">←</text><text x="79" y="50.500">→</text></g></svg><b></b></div>
+<div id="speed" role="group" aria-label="Flying speed"><button id="slower" title="Slower (,)" aria-label="Slower"><svg viewBox="0 0 20 20"><path d="M5 10h10"/></svg></button><span id="spv" aria-live="polite">1×</span><button id="faster" title="Faster (.)" aria-label="Faster"><svg viewBox="0 0 20 20"><path d="M5 10h10M10 5v10"/></svg></button></div>
+<div id="stick" role="group" aria-label="Fly level. Push the right stick, or use the keys W, A, S and D." title="Fly (W A S D)"><svg viewBox="0 0 92 92"><path d="M40 12l6-5 6 5M40 80l6 5 6-5M12 40l-5 6 5 6M80 40l5 6-5 6"/><g class="keys"><text x="46" y="17">W</text><text x="46" y="84">S</text><text x="13" y="50.500">A</text><text x="79" y="50.500">D</text></g></svg><b></b></div>
+<button id="menu" title="Tools" aria-label="Tools: layers, shape, stars, planets, time, sky, about"><svg viewBox="0 0 20 20"><path d="M10 3l7 4-7 4-7-4zM3 10.500l7 4 7-4M3 14l7 4 7-4"/></svg></button>
+<div id="hint" hidden></div><div id="bub" hidden></div>
+<div id="legend" hidden></div><div id="note" hidden></div>
+<div id="tip" hidden></div>
+<script type="module" src="js/app.js"></script></body></html>
