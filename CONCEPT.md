@@ -36,7 +36,7 @@ always says what that is ("Around the Sun").
 | Zoom | Pinch, or tap twice and drag with one finger | Wheel |
 | Fly level | Right stick | Right stick, or W A S D |
 | Fly up and down | Left stick | Left stick, or E and Q |
-| Flying speed | − and + | − and +, or the comma and full stop keys |
+| Flying speed | Settings | Settings, or the comma and full stop keys |
 | Slide | Two fingers | Right-drag or Shift-drag |
 | Bring something to the middle | Tap it | Click it |
 | Go there | Tap it twice | Double-click |
@@ -47,13 +47,13 @@ always says what that is ("Around the Sun").
 - Zooming out past 9 kpc eases the galaxy back to the middle.
 - **Two sticks** of the same size: the right one flies forward, back, left and right, always level with the disc. The left one flies
   up and down, and turns the view when pushed sideways. Turning alone keeps hold of what is in the middle. Both can be used at once, and the view turns with a finger on the map. Pushing further is faster.
-- **Speed**: the small box by the sticks, from ⅛× to 4×, kept between visits. 1× fits the scale of the view.
+- **Speed**: in Settings, from ⅛× to 4×, kept between visits. 1× fits the scale of the view.
 - Flying glides to a stop, and Back returns to where the flight began.
 - Tapping empty disc marks a spot, which can then be the middle.
 - **Ruler** (right edge): scale in powers of ten. Drag it to zoom, tap it to jump.
 - **Places** (pin button) and search fly to a place. Back and forward step through the flights.
 - **Locator** (top right): the galaxy from above; tap it to go to that part.
-- **Distances** are in parsecs or light-years. Tap the distance by the locator, press U, or choose in Layers. Cards show the
+- **Distances** are in parsecs or light-years. Tap the distance by the locator, press U, or choose in Settings. Cards show the
   other unit in small print. Inside a planetary system distances stay in au.
 - The camera glides on briefly after a flick and never moves on its own otherwise.
 
@@ -64,11 +64,14 @@ bottom middle holds the tools.** The sticks never move, whatever opens.
 
 | Screen | How it is used | So |
 |---|---|---|
-| Phone, closed iPhone Duo | Two thumbs, little room | The sticks own the corners, with speed and one tools button between them. Star cards open at the top, and the view recentres in the part the card leaves free |
+| Phone, closed iPhone Duo | Two thumbs, little room | The sticks own the corners, with one tools button between them. Star cards open at the top, and the view recentres in the part the card leaves free |
 | iPhone Duo, open sideways | A hand on each side, fold down the middle | Controls in the corners, tools in the left half, panels in the right half, nothing across the fold |
 | iPhone Duo, open upright | Held, or half folded like a laptop | Everything to touch while flying is in the lower half, the card in the upper half |
 | iPad | Held at the sides | Sticks and ruler at the edges, raised to where the thumbs are |
-| Mouse | One pointer, keyboard | Both sticks and speed in one corner, marked with their keys; the left side stays free |
+| Mouse | One pointer, keyboard | Both sticks in one corner, marked with their keys; the left side stays free |
+
+The closed Duo opened from the Home Screen is 458 x 667 px and reports 83 px at the right as taken, for a status strip that ends
+at 225 px (seen on a real one, 2026-12-26). Only what lies beside the strip keeps clear of it; sticks and ruler use the true edge.
 
 `layout()` in `js/app.js` names the screen in `body[data-ui]` (phone, duo, tablet, desk); `style.css` places things from there.
 The kind of pointer decides between desk and touch.

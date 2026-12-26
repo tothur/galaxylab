@@ -24,4 +24,4 @@ To run a copy, serve this folder with any static web server. There is no build s
 - Globular clusters: Baumgardt & Vasiliev 2021. Dust: Vergely, Lallement & Cox 2022. Mira brightness: 2MASS. Star names: IAU
 - Constellation figures: d3-celestial, © 2015 Olaf Frohn, see [THIRD_PARTY.txt](THIRD_PARTY.txt)
 
-The full list is in the page under About.
+The full list is in the page under Settings.
