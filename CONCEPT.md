@@ -40,6 +40,7 @@ always says what that is ("Around the Sun").
 | Slide | Two fingers | Right-drag or Shift-drag |
 | Bring something to the middle | Tap it | Click it |
 | Go there | Tap it twice | Double-click |
+| Back to the Sun | Sun, first in the tools; again for the Solar System | The same, or N and H |
 | Back out | Two-finger tap | Two-finger tap on a touch screen, or the wheel |
 
 - While an object is in the middle, zooming cannot lose it. Sliding lets go of it.
